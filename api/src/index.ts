@@ -1,0 +1,39 @@
+import express from "express";
+import cors from "cors"
+import { Project, TablesDB } from "node-appwrite";
+import { client } from "./appwrite.js";
+
+const app = express();
+
+app.use(express.json());
+app.use(cors());
+
+const tablesDB = new TablesDB(client);
+
+const fn = async () => {
+   try{
+
+    // await tablesDB.createVarcharColumn({
+    //     databaseId: "6b0ead7000294ef7f6eb", tableId: "20", key: "title", required: true, size: 10
+    // })
+
+     await tablesDB.createRow({
+        databaseId: "6b0ead7000294ef7f6eb", tableId: "20", rowId: "2", data: {
+            title: "try this",
+        } 
+     })
+
+   }
+   catch(err){
+    console.log("table error:::", err);
+   }
+}
+
+//fn();
+
+
+
+
+app.listen(4000, () => {
+    console.log("Server started ")
+})

@@ -1,4 +1,4 @@
-import express from "express";
+import express, { type Request, type Response } from "express";
 import cors from "cors"
 import { Project, TablesDB } from "node-appwrite";
 import { client } from "./appwrite.js";
@@ -30,6 +30,19 @@ const fn = async () => {
 }
 
 //fn();
+
+
+// Get all the tasks
+
+app.get("/tasks", async (req: Request, res: Response) => {
+   
+    const data = await tablesDB.listRows({
+        databaseId: "6b0ead7000294ef7f6eb", tableId: "20"
+    })
+   
+    return res.status(200).json(data);
+
+})
 
 
 

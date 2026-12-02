@@ -1,6 +1,6 @@
 import express, { type Request, type Response } from "express";
 import cors from "cors"
-import { Project, TablesDB } from "node-appwrite";
+import { ID, Project, TablesDB } from "node-appwrite";
 import { client } from "./appwrite.js";
 
 const app = express();
@@ -41,6 +41,18 @@ app.get("/tasks", async (req: Request, res: Response) => {
     })
    
     return res.status(200).json(data);
+
+})
+
+app.post("/tasks", async (req: Request, res: Response) => {
+    console.log("title::", typeof(req.body.title));
+    await tablesDB.createRow({
+        databaseId: "6b0ead7000294ef7f6eb", tableId: "20", rowId: ID.unique(), data: {
+            title: req.body.title,
+        } 
+     })
+
+     res.status(200).json("done")
 
 })
 
